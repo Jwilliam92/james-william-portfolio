@@ -91,7 +91,7 @@ function draw(
   ctx.globalAlpha = 1;
 }
 
-export default function Sculpture() {
+export default function Sculpture({ lang }: { lang: "pt" | "en" }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const target = useRef({ x: 0, y: 0, strength: 0 });
   const [paused, setPaused] = useState(true);
@@ -144,7 +144,11 @@ export default function Sculpture() {
           width={1200}
           height={1200}
           role="img"
-          aria-label="Rede neural esférica com pulsos laranja entre os nós"
+          aria-label={
+            lang === "pt"
+              ? "Rede neural esférica com pulsos laranja entre os nós"
+              : "Spherical neural network with orange pulses between nodes"
+          }
           onPointerMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             target.current = {
@@ -158,10 +162,18 @@ export default function Sculpture() {
         />
       </div>
       <figcaption>
-        <span>Rede neural</span>
+        <span>{lang === "pt" ? "Rede neural" : "Neural network"}</span>
         <button
           className="pause"
-          aria-label={paused ? "Animar rede neural" : "Pausar rede neural"}
+          aria-label={
+            paused
+              ? lang === "pt"
+                ? "Animar rede neural"
+                : "Play neural network"
+              : lang === "pt"
+                ? "Pausar rede neural"
+                : "Pause neural network"
+          }
           onClick={() => setPaused(!paused)}
         >
           {paused ? <Play /> : <Pause />}

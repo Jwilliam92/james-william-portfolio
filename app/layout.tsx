@@ -4,9 +4,9 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "./style.css";
 
 export const metadata = {
-  title: "James William | Inteligência Artificial e Dados",
+  title: "James William | AI Engineer, Software e Dados",
   description:
-    "Portfólio de James William, analista de sistemas e dados em Recife. Projetos de IA generativa, visão computacional e engenharia de software.",
+    "Portfólio de James William em Recife. Projetos de inteligência artificial, dados e engenharia de software.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

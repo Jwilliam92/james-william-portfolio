@@ -1,43 +1,9 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowUpRight, ArrowUp, Download, Plus } from "lucide-react";
 import Sculpture from "./sculpture";
-
-const work = [
-  {
-    title: "Assistente com RAG",
-    type: "IA generativa",
-    source: "RAG",
-    stack: "LangGraph / MiniLM / FastAPI / React",
-    text: "RAG, ou geração aumentada por recuperação, combina um modelo de linguagem com uma busca em documentos. O assistente transforma a pergunta e os textos em vetores, recupera os trechos mais próximos e usa esse contexto para gerar a resposta. Participei da construção desse fluxo com embeddings MiniLM, orquestração em LangGraph, API em FastAPI e interface em React.",
-  },
-  {
-    title: "Tarefas Perto",
-    type: "Produto digital",
-    source: "Startup",
-    stack: "React Native / Firebase / Firestore / Pagar.me / Machine Learning",
-    text: "Liderei o desenvolvimento de uma plataforma de serviços domésticos em React Native, com backend em Firebase e Firestore. O app usa geolocalização, verificação de identidade e pagamento em garantia via Pagar.me. Também projetei um modelo de Machine Learning para ordenar os prestadores. O beta saiu para Android e iOS, e o projeto foi um dos 80 selecionados no Startup NE 2025.",
-  },
-  {
-    title: "Visão de estoque",
-    type: "Visão computacional",
-    source: "Varejo",
-    stack: "YOLOv8 / OpenCV / Python",
-    text: "Treinei um YOLOv8n para localizar espaços vazios em gôndolas de supermercado. O modelo usa um conjunto público de imagens e marca as detecções com caixas delimitadoras. Depois de 10 épocas, a validação chegou a 62% de precisão e mAP@0.5 de 49%. O recall ficou em 42%, o que indica espaço para mais treinamento e ajuste fino.",
-  },
-  {
-    title: "Libras em tempo real",
-    type: "Visão computacional",
-    source: "2024",
-    stack: "OpenCV / MediaPipe / Deep Learning",
-    text: "Criei um conjunto próprio de dados e desenvolvi um sistema que identifica sinais de Libras em vídeo e os converte em texto. O modelo alcançou 88% de acurácia nos testes do projeto.",
-  },
-  {
-    title: "Voz em português",
-    type: "Reconhecimento de fala",
-    source: "2024",
-    stack: "Áudio / Transcrição / PT-BR",
-    text: "Integrei um modelo de reconhecimento de voz personalizado para português brasileiro a um gerador de legendas. O sistema transcreve a fala em tempo real.",
-  },
-];
+import { copy, projects, skills, type Lang } from "./content";
 
 function Mark() {
   return (
@@ -56,6 +22,12 @@ function Mark() {
 }
 
 export default function Home() {
+  const [lang, setLang] = useState<Lang>("pt");
+  const t = copy[lang];
+  useEffect(() => {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  }, [lang]);
+
   return (
     <>
       <header className="frame">
@@ -64,65 +36,74 @@ export default function Home() {
           JW
         </a>
         <nav aria-label="Principal">
-          <a href="#projetos">Projetos</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#experiencia">Experiência</a>
-          <a href="#contato">Contato</a>
+          <a href="#projetos">{t.nav.projects}</a>
+          <a href="#competencias">{t.nav.skills}</a>
+          <a href="#sobre">{t.nav.about}</a>
+          <a href="#experiencia">{t.nav.experience}</a>
+          <a href="#contato">{t.nav.contact}</a>
         </nav>
-        <a className="pill" href="/CV_James_William_IA.pdf" download>
-          Baixar CV <Download />
-        </a>
+        <div className="tools">
+          <button
+            className="lang"
+            onClick={() => setLang(lang === "pt" ? "en" : "pt")}
+          >
+            {t.lang}
+          </button>
+          <a className="pill" href="/CV_James_William_IA.pdf" download>
+            {t.download} <Download />
+          </a>
+        </div>
       </header>
       <main id="inicio">
         <section className="hero frame">
           <div className="copy">
             <div className="eyebrow">
-              <span /> Analista de sistemas e dados
+              <span /> {t.role}
             </div>
             <h1>
               James
               <br />
               William<span>.</span>
             </h1>
-            <p>
-              Desenvolvo produtos com inteligência artificial, da pesquisa em
-              dados ao software em produção.
-            </p>
+            <p>{t.intro}</p>
+            <div className="tags">
+              {t.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
             <div className="links">
               <a className="pill solid" href="#projetos">
-                Ver projetos <ArrowDown />
+                {t.seeProjects} <ArrowDown />
               </a>
               <a className="textLink" href="#contato">
-                Falar comigo <ArrowUpRight />
+                {t.talk} <ArrowUpRight />
               </a>
             </div>
           </div>
-          <Sculpture />
+          <Sculpture lang={lang} />
         </section>
         <div className="strip" aria-hidden="true">
           {[0, 1].map((i) => (
             <div key={i}>
               {[
-                "Inteligência artificial",
-                "Machine learning",
-                "Engenharia de dados",
-                "Visão computacional",
-                "Software",
+                ...t.tags,
+                lang === "pt" ? "Visão computacional" : "Computer vision",
               ].map((item) => (
-                <span key={item}>
-                  <Mark />
-                  {item}
-                </span>
-              ))}
+                  <span key={item}>
+                    <Mark />
+                    {item}
+                  </span>
+                ))}
             </div>
           ))}
         </div>
         <section className="frame chapter" id="projetos">
-          <div className="eyebrow">01 / Portfólio</div>
+          <div className="eyebrow">{t.projectsEyebrow}</div>
           <h2>
-            Projetos selecionados<span>.</span>
+            {t.projectsTitle}
+            <span>.</span>
           </h2>
-          {work.map((item, i) => (
+          {projects[lang].map((item, i) => (
             <details key={item.title} name="projeto">
               <summary>
                 <small>{String(i + 1).padStart(2, "0")}</small>
@@ -131,89 +112,105 @@ export default function Home() {
                 <Plus />
               </summary>
               <div className="case">
-                <b>{item.source}</b>
-                <p>{item.text}</p>
+                <dl>
+                  <div>
+                    <dt>{t.labels.problem}</dt>
+                    <dd>{item.problem}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.labels.architecture}</dt>
+                    <dd>
+                      <ol className="flow">
+                        {item.architecture.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t.labels.stack}</dt>
+                    <dd>{item.tech}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.labels.role}</dt>
+                    <dd>{item.role}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.labels.results}</dt>
+                    <dd>{item.results}</dd>
+                  </div>
+                  {item.href ? (
+                    <div>
+                      <dt>{t.labels.link}</dt>
+                      <dd>
+                        <a href={item.href}>
+                          {item.link} <ArrowUpRight />
+                        </a>
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
                 <small>{item.stack}</small>
               </div>
             </details>
           ))}
         </section>
+        <section className="frame chapter" id="competencias">
+          <div className="eyebrow">{t.skillsEyebrow}</div>
+          <h2>
+            {t.skillsTitle}
+            <span>.</span>
+          </h2>
+          <div className="skills">
+            {skills[lang].map(([title, text]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
         <section className="bio" id="sobre">
           <div className="frame chapter split">
             <div>
-              <div className="eyebrow">02 / Sobre</div>
+              <div className="eyebrow">{t.aboutEyebrow}</div>
               <h2>
-                De Recife, PE<span>.</span>
+                {t.aboutTitle}
+                <span>.</span>
               </h2>
               <Mark />
             </div>
             <div>
-              <p>
-                Sou James William. Atualmente atuo como analista de sistemas
-                em um órgão de ciência e tecnologia do estado de Pernambuco,
-                onde desenvolvo assistentes de IA e trabalho com dados para
-                apoiar decisões no setor público. Antes disso, cofundei uma
-                startup de tecnologia, onde levei uma ideia de aplicativo até as
-                lojas e os primeiros usuários.
-              </p>
-              <h3>Formação</h3>
-              <p>
-                Pós-graduação em Data Science
-                <br />
-                Descomplica · 2024–2025
-              </p>
-              <p>
-                Análise e Desenvolvimento de Sistemas
-                <br />
-                Estácio de Sá · 2021–2023
-              </p>
-              <h3>Ferramentas</h3>
-              <p>
-                Python, SQL Server, Pandas, TensorFlow, Scikit-learn, YOLOv8,
-                OpenCV, LangGraph, FastAPI, React e TypeScript.
-              </p>
+              <p>{t.about}</p>
+              <h3>{t.education}</h3>
+              {t.degrees.map((degree) => (
+                <p key={degree}>{degree}</p>
+              ))}
             </div>
           </div>
         </section>
         <section className="frame chapter" id="experiencia">
-          <div className="eyebrow">03 / Carreira</div>
+          <div className="eyebrow">{t.careerEyebrow}</div>
           <h2>
-            Experiência<span>.</span>
+            {t.careerTitle}
+            <span>.</span>
           </h2>
-          <article className="split">
-            <small>2026 — Atual</small>
-            <div>
-              <h3>
-                FACEPE — Fundação de Amparo à Ciência e Tecnologia do Estado de
-                Pernambuco
-              </h3>
-              <b>Analista de Sistemas e Dados</b>
-              <p>
-                Desenvolvimento de assistente com RAG, consultas SQL e
-                indicadores para apoio à decisão. Mapeamento de processos e
-                análise de diretrizes de governança de IA.
-              </p>
-            </div>
-          </article>
-          <article className="split">
-            <small>2024 — Atual</small>
-            <div>
-              <h3>Tecnologia</h3>
-              <b>Cofundador e líder técnico de IA e Produto</b>
-              <p>
-                Liderança técnica do Tarefas Perto, feito em React Native,
-                Firebase e Machine Learning. O projeto foi um dos 80
-                selecionados no Startup NE 2025. A startup também foi incubada e
-                contemplada por edital de fomento.
-              </p>
-            </div>
-          </article>
+          {t.jobs.map((job) => (
+            <article className="split" key={job.org}>
+              <small>{job.period}</small>
+              <div>
+                <h3>{job.org}</h3>
+                <b>{job.role}</b>
+                <p>{job.text}</p>
+              </div>
+            </article>
+          ))}
         </section>
       </main>
       <footer id="contato">
         <div className="frame chapter">
-          <div className="eyebrow">04 / Contato</div>
-          <h2>Vamos conversar?</h2>
+          <div className="eyebrow">{t.contactEyebrow}</div>
+          <h2>{t.contactTitle}</h2>
           <a className="email" href="mailto:james.william.code@gmail.com">
             james.william.code@gmail.com <ArrowUpRight />
           </a>
@@ -225,7 +222,7 @@ export default function Home() {
               LinkedIn <ArrowUpRight />
             </a>
             <a href="#inicio">
-              Topo <ArrowUp />
+              {t.top} <ArrowUp />
             </a>
           </div>
         </div>

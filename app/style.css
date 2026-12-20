@@ -293,10 +293,80 @@ details[open] h3,
 summary:hover {
   color: #bc3609;
 }
+.tools,
+.tags,
+.skills {
+  display: flex;
+}
+.tools {
+  gap: 12px;
+}
+.lang {
+  width: auto;
+  border-radius: 50px;
+  padding: 0 16px;
+}
+.tags {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.tags span {
+  font:
+    12px "IBM Plex Mono",
+    monospace;
+  border: var(--line);
+  border-radius: 50px;
+  padding: 7px 12px;
+}
 .case {
   padding: 0 0 38px 9%;
-  max-width: 840px;
+  max-width: 980px;
   animation: enter 0.35s ease-out;
+}
+.case dl {
+  display: grid;
+  gap: 18px;
+}
+.case dt {
+  font:
+    12px/1.45 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: #bc3609;
+}
+.case dd {
+  margin-top: 6px;
+  color: #3d3a34;
+  line-height: 1.55;
+}
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.flow li {
+  border: var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fff;
+}
+.flow li + li::before {
+  content: "→";
+  margin-right: 8px;
+  color: var(--orange);
+}
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+}
+.skills h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
 }
 .case p,
 article p,
@@ -398,6 +468,12 @@ footer .links a:last-child {
   .pill {
     padding: 11px 16px;
     gap: 10px;
+  }
+  .tools {
+    margin-left: auto;
+  }
+  .skills {
+    grid-template-columns: 1fr;
   }
   .hero {
     display: block;
