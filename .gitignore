@@ -1,0 +1,8 @@
+node_modules/
+.next/
+public/CV_James_William_IA.pdf
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.cursor/
+.claude/
