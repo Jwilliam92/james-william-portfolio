@@ -183,7 +183,10 @@ export default function Home() {
           <article className="split">
             <small>2026 — Atual</small>
             <div>
-              <h3>FACEPE — Órgão de ciência e tecnologia do estado</h3>
+              <h3>
+                FACEPE — Fundação de Amparo à Ciência e Tecnologia do Estado de
+                Pernambuco
+              </h3>
               <b>Analista de Sistemas e Dados</b>
               <p>
                 Desenvolvimento de assistente com RAG, consultas SQL e
